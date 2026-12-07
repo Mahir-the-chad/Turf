@@ -264,15 +264,15 @@ export function AdminModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Tournament Admin"
     >
       <div className="w-full max-w-md max-h-[88vh] flex flex-col rounded-t-2xl bg-[#18181b] border-t border-x border-zinc-800 overflow-hidden">
         {/* Grab handle + Header */}
-        <div className="px-4 pt-2.5 pb-3 border-b border-zinc-800 shrink-0">
-          <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-zinc-700" />
+        <div className="px-5 pt-3 pb-4 border-b border-zinc-800 shrink-0">
+          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-zinc-700" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Lock className="h-4 w-4 text-emerald-400" />
@@ -292,13 +292,13 @@ export function AdminModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 pb-safe">
+        <div className="flex-1 overflow-y-auto p-5 pb-safe">
           {!unlocked ? (
-            <form onSubmit={handlePinSubmit} className="space-y-3.5 py-2">
+            <form onSubmit={handlePinSubmit} className="space-y-4 py-2">
               <div>
                 <label
                   htmlFor="admin-pin-input"
-                  className="block text-xs font-medium text-zinc-300 mb-1.5"
+                  className="block text-xs font-medium text-zinc-300 mb-2"
                 >
                   Admin Access
                 </label>
@@ -314,7 +314,7 @@ export function AdminModal({
                   }}
                   placeholder="Enter PIN"
                   autoFocus
-                  className="w-full min-h-[48px] rounded-lg bg-zinc-950 border border-zinc-800 px-3.5 text-center font-mono text-base tracking-[0.35em] text-zinc-100 placeholder:font-sans placeholder:tracking-normal placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                  className="w-full min-h-[48px] rounded-lg bg-zinc-950 border border-zinc-800 px-4 py-3 text-center font-mono text-base tracking-[0.35em] text-zinc-100 placeholder:font-sans placeholder:tracking-normal placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
@@ -326,7 +326,7 @@ export function AdminModal({
 
               <button
                 type="submit"
-                className="min-h-[48px] w-full rounded-lg bg-emerald-500 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
+                className="min-h-[48px] w-full rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
               >
                 Unlock
               </button>
@@ -334,7 +334,7 @@ export function AdminModal({
           ) : (
             <div className="space-y-4">
               {/* 3-Section Switcher */}
-              <div className="grid grid-cols-3 gap-1 rounded-xl bg-zinc-950 border border-zinc-800 p-1">
+              <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-zinc-950 border border-zinc-800 p-1.5">
                 {(
                   [
                     { id: 'match', label: 'Match Result' },
@@ -364,7 +364,7 @@ export function AdminModal({
               </div>
 
               {feedback && (
-                <div className="flex items-start gap-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-3 py-2 text-xs text-emerald-300">
+                <div className="flex items-start gap-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 p-3.5 text-xs text-emerald-300">
                   <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
                   <span>{feedback}</span>
                 </div>
@@ -372,7 +372,7 @@ export function AdminModal({
 
               {/* Section 1: Update Match Result */}
               {section === 'match' && activeFixture && (
-                <form onSubmit={handleMatchSubmit} className="space-y-3">
+                <form onSubmit={handleMatchSubmit} className="space-y-4">
                   <div>
                     <label
                       htmlFor="admin-match-select"
@@ -384,7 +384,7 @@ export function AdminModal({
                       id="admin-match-select"
                       value={selectedMatchId}
                       onChange={(e) => setSelectedMatchId(e.target.value)}
-                      className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 text-xs font-medium text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                      className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-xs font-medium text-zinc-100 focus:border-emerald-500 focus:outline-none"
                     >
                       {fixtures.map((f) => (
                         <option key={f.id} value={f.id}>
@@ -395,15 +395,15 @@ export function AdminModal({
                   </div>
 
                   {/* Team A Inputs */}
-                  <div className="rounded-lg bg-zinc-950 border border-zinc-800 p-3 space-y-2">
+                  <div className="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-3">
                     <p className="text-xs font-semibold text-zinc-200 truncate">
                       {activeFixture.teamA}
                     </p>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label
                           htmlFor="team-a-runs"
-                          className="block text-[11px] text-zinc-400 mb-1"
+                          className="block text-[11px] text-zinc-400 mb-1.5"
                         >
                           Runs
                         </label>
@@ -415,13 +415,13 @@ export function AdminModal({
                           value={runsA}
                           onChange={(e) => handleRunsChange('A', e.target.value)}
                           placeholder="0"
-                          className="w-full min-h-[44px] rounded-lg bg-[#18181b] border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                          className="w-full min-h-[44px] rounded-lg bg-[#18181b] border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="team-a-overs"
-                          className="block text-[11px] text-zinc-400 mb-1"
+                          className="block text-[11px] text-zinc-400 mb-1.5"
                         >
                           Overs
                         </label>
@@ -435,22 +435,22 @@ export function AdminModal({
                           value={oversA}
                           onChange={(e) => setOversA(e.target.value)}
                           placeholder="6.0"
-                          className="w-full min-h-[44px] rounded-lg bg-[#18181b] border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                          className="w-full min-h-[44px] rounded-lg bg-[#18181b] border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Team B Inputs */}
-                  <div className="rounded-lg bg-zinc-950 border border-zinc-800 p-3 space-y-2">
+                  <div className="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-3">
                     <p className="text-xs font-semibold text-zinc-200 truncate">
                       {activeFixture.teamB}
                     </p>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label
                           htmlFor="team-b-runs"
-                          className="block text-[11px] text-zinc-400 mb-1"
+                          className="block text-[11px] text-zinc-400 mb-1.5"
                         >
                           Runs
                         </label>
@@ -462,13 +462,13 @@ export function AdminModal({
                           value={runsB}
                           onChange={(e) => handleRunsChange('B', e.target.value)}
                           placeholder="0"
-                          className="w-full min-h-[44px] rounded-lg bg-[#18181b] border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                          className="w-full min-h-[44px] rounded-lg bg-[#18181b] border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="team-b-overs"
-                          className="block text-[11px] text-zinc-400 mb-1"
+                          className="block text-[11px] text-zinc-400 mb-1.5"
                         >
                           Overs
                         </label>
@@ -482,7 +482,7 @@ export function AdminModal({
                           value={oversB}
                           onChange={(e) => setOversB(e.target.value)}
                           placeholder="6.0"
-                          className="w-full min-h-[44px] rounded-lg bg-[#18181b] border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                          className="w-full min-h-[44px] rounded-lg bg-[#18181b] border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                         />
                       </div>
                     </div>
@@ -500,7 +500,7 @@ export function AdminModal({
                       id="admin-winner-select"
                       value={winner}
                       onChange={(e) => setWinner(e.target.value)}
-                      className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 text-xs font-medium text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                      className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-xs font-medium text-zinc-100 focus:border-emerald-500 focus:outline-none"
                     >
                       <option value={activeFixture.teamA}>
                         {activeFixture.teamA}
@@ -515,7 +515,7 @@ export function AdminModal({
                   <button
                     type="submit"
                     disabled={saving}
-                    className="min-h-[48px] w-full rounded-lg bg-emerald-500 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 disabled:opacity-60"
+                    className="min-h-[48px] w-full rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 disabled:opacity-60"
                   >
                     {saving ? 'Saving...' : 'Save Result'}
                   </button>
@@ -524,7 +524,7 @@ export function AdminModal({
 
               {/* Section 2: Add / Update Player Stats */}
               {section === 'player' && (
-                <form onSubmit={handlePlayerSubmit} className="space-y-3">
+                <form onSubmit={handlePlayerSubmit} className="space-y-4">
                   <div>
                     <label
                       htmlFor="admin-player-select"
@@ -536,7 +536,7 @@ export function AdminModal({
                       id="admin-player-select"
                       value={selectedPlayerId}
                       onChange={(e) => setSelectedPlayerId(e.target.value)}
-                      className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 text-xs font-medium text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                      className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-xs font-medium text-zinc-100 focus:border-emerald-500 focus:outline-none"
                     >
                       <option value="__new__">+ Add New Player</option>
                       {players.map((p) => (
@@ -548,11 +548,11 @@ export function AdminModal({
                   </div>
 
                   {selectedPlayerId === '__new__' && (
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label
                           htmlFor="new-player-name"
-                          className="block text-[11px] text-zinc-400 mb-1"
+                          className="block text-[11px] text-zinc-400 mb-1.5"
                         >
                           Player Name
                         </label>
@@ -562,13 +562,13 @@ export function AdminModal({
                           value={newPlayerName}
                           onChange={(e) => setNewPlayerName(e.target.value)}
                           placeholder="Full name"
-                          className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                          className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="new-player-team"
-                          className="block text-[11px] text-zinc-400 mb-1"
+                          className="block text-[11px] text-zinc-400 mb-1.5"
                         >
                           Team
                         </label>
@@ -576,7 +576,7 @@ export function AdminModal({
                           id="new-player-team"
                           value={newPlayerTeam}
                           onChange={(e) => setNewPlayerTeam(e.target.value)}
-                          className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                          className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none"
                         >
                           {teams.map((t) => (
                             <option key={t.id} value={t.name}>
@@ -588,11 +588,11 @@ export function AdminModal({
                     </div>
                   )}
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label
                         htmlFor="stat-matches"
-                        className="block text-[11px] text-zinc-400 mb-1"
+                        className="block text-[11px] text-zinc-400 mb-1.5"
                       >
                         +Matches
                       </label>
@@ -603,13 +603,13 @@ export function AdminModal({
                         inputMode="numeric"
                         value={addMatches}
                         onChange={(e) => setAddMatches(e.target.value)}
-                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="stat-runs"
-                        className="block text-[11px] text-zinc-400 mb-1"
+                        className="block text-[11px] text-zinc-400 mb-1.5"
                       >
                         +Runs
                       </label>
@@ -620,13 +620,13 @@ export function AdminModal({
                         inputMode="numeric"
                         value={addRuns}
                         onChange={(e) => setAddRuns(e.target.value)}
-                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="stat-balls"
-                        className="block text-[11px] text-zinc-400 mb-1"
+                        className="block text-[11px] text-zinc-400 mb-1.5"
                       >
                         +Balls Faced
                       </label>
@@ -637,13 +637,13 @@ export function AdminModal({
                         inputMode="numeric"
                         value={addBalls}
                         onChange={(e) => setAddBalls(e.target.value)}
-                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="stat-wickets"
-                        className="block text-[11px] text-zinc-400 mb-1"
+                        className="block text-[11px] text-zinc-400 mb-1.5"
                       >
                         +Wickets
                       </label>
@@ -654,13 +654,13 @@ export function AdminModal({
                         inputMode="numeric"
                         value={addWickets}
                         onChange={(e) => setAddWickets(e.target.value)}
-                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="stat-runs-conceded"
-                        className="block text-[11px] text-zinc-400 mb-1"
+                        className="block text-[11px] text-zinc-400 mb-1.5"
                       >
                         +Runs Conceded
                       </label>
@@ -671,13 +671,13 @@ export function AdminModal({
                         inputMode="numeric"
                         value={addRunsConceded}
                         onChange={(e) => setAddRunsConceded(e.target.value)}
-                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="stat-overs-bowled"
-                        className="block text-[11px] text-zinc-400 mb-1"
+                        className="block text-[11px] text-zinc-400 mb-1.5"
                       >
                         +Overs Bowled
                       </label>
@@ -689,7 +689,7 @@ export function AdminModal({
                         inputMode="decimal"
                         value={addOversBowled}
                         onChange={(e) => setAddOversBowled(e.target.value)}
-                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                        className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 font-mono text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -697,7 +697,7 @@ export function AdminModal({
                   <button
                     type="submit"
                     disabled={saving}
-                    className="min-h-[48px] w-full rounded-lg bg-emerald-500 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 disabled:opacity-60"
+                    className="min-h-[48px] w-full rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 disabled:opacity-60"
                   >
                     {saving
                       ? 'Saving...'
@@ -710,11 +710,11 @@ export function AdminModal({
 
               {/* Section 3: Registered Teams List */}
               {section === 'registrations' && (
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {registrations.length === 0 ? (
-                    <div className="rounded-xl bg-zinc-950 border border-zinc-800 px-4 py-8 text-center">
+                    <div className="rounded-xl bg-zinc-950 border border-zinc-800 p-6 text-center space-y-2">
                       <Users className="mx-auto h-6 w-6 text-zinc-600" />
-                      <p className="mt-2 text-xs font-medium text-zinc-400">
+                      <p className="text-xs font-medium text-zinc-400">
                         No teams registered yet.
                       </p>
                     </div>
@@ -722,7 +722,7 @@ export function AdminModal({
                     registrations.map((reg) => (
                       <div
                         key={reg.id}
-                        className="rounded-xl bg-zinc-950 border border-zinc-800 p-3"
+                        className="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <p className="text-sm font-semibold text-zinc-100 truncate">
@@ -732,10 +732,10 @@ export function AdminModal({
                             {reg.squadSize} Players
                           </span>
                         </div>
-                        <p className="mt-1 text-xs text-zinc-400">
+                        <p className="text-xs text-zinc-400">
                           Captain: <span className="text-zinc-200">{reg.captainName}</span>
                         </p>
-                        <p className="mt-0.5 font-mono text-xs text-zinc-400">
+                        <p className="font-mono text-xs text-zinc-400">
                           {reg.whatsappNumber}
                         </p>
                       </div>

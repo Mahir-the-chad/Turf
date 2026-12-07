@@ -100,15 +100,15 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <form
         onSubmit={handleSubmit}
-        className="rounded-xl bg-[#18181b] border border-zinc-800 p-4 space-y-3.5"
+        className="rounded-xl bg-[#18181b] border border-zinc-800 p-5 space-y-4"
         noValidate
       >
-        <div>
+        <div className="space-y-1">
           <h2 className="text-sm font-semibold text-zinc-100">Team Registration</h2>
-          <p className="mt-0.5 text-xs text-zinc-400">
+          <p className="text-xs text-zinc-400">
             Entry Fee {config.entryFee} · Confirm slot via WhatsApp
           </p>
         </div>
@@ -127,7 +127,7 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
             value={teamName}
             onChange={(e) => setTeamName(e.target.value)}
             placeholder="e.g. Borivali Strikers"
-            className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+            className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
             required
           />
         </div>
@@ -146,7 +146,7 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
             value={captainName}
             onChange={(e) => setCaptainName(e.target.value)}
             placeholder="Full name"
-            className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+            className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
             required
           />
         </div>
@@ -166,7 +166,7 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
             value={whatsappNumber}
             onChange={(e) => setWhatsappNumber(e.target.value)}
             placeholder="10-digit mobile number"
-            className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3 font-mono text-sm text-zinc-100 placeholder:font-sans placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+            className="w-full min-h-[44px] rounded-lg bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 font-mono text-sm text-zinc-100 placeholder:font-sans placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
             required
           />
         </div>
@@ -176,7 +176,7 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
           <span className="block text-xs font-medium text-zinc-300 mb-1.5">
             Squad Size
           </span>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-3">
             {([7, 8] as const).map((size) => {
               const selected = squadSize === size;
               return (
@@ -184,7 +184,7 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
                   key={size}
                   type="button"
                   onClick={() => setSquadSize(size)}
-                  className={`min-h-[44px] rounded-lg border text-sm font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${
                     selected
                       ? 'border-emerald-500 bg-emerald-500/15 text-emerald-400'
                       : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-200'
@@ -198,8 +198,8 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
         </div>
 
         {/* Copyable UPI ID Row */}
-        <div className="flex items-center justify-between gap-2 rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2">
-          <div className="min-w-0">
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-zinc-950 border border-zinc-800 p-4">
+          <div className="min-w-0 space-y-0.5">
             <p className="text-[10px] font-medium text-zinc-400">UPI ID for Entry Fee</p>
             <p className="font-mono text-xs font-semibold text-zinc-100 truncate">
               {config.upiId}
@@ -208,7 +208,7 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
           <button
             type="button"
             onClick={handleCopyUpi}
-            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 text-xs font-semibold text-zinc-100 transition-colors hover:bg-zinc-800 whitespace-nowrap"
+            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-100 transition-colors hover:bg-zinc-800 whitespace-nowrap"
           >
             {copied ? (
               <>
@@ -225,7 +225,7 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
         </div>
 
         {error && (
-          <p className="rounded-lg bg-rose-500/10 border border-rose-500/25 px-3 py-2 text-xs text-rose-300">
+          <p className="rounded-lg bg-rose-500/10 border border-rose-500/25 px-3.5 py-3 text-xs text-rose-300">
             {error}
           </p>
         )}
@@ -241,7 +241,7 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
       </form>
 
       {submittedWaUrl && (
-        <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 text-center space-y-2">
+        <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-center space-y-3">
           <p className="text-xs font-medium text-emerald-300">
             Registration saved! Complete your confirmation on WhatsApp.
           </p>
@@ -249,7 +249,7 @@ export function RegisterTab({ config, onRegisterTeam }: RegisterTabProps) {
             href={submittedWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-emerald-500 px-4 text-xs font-semibold text-zinc-950 hover:bg-emerald-400"
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-zinc-950 hover:bg-emerald-400"
           >
             Open WhatsApp Message
           </a>

@@ -51,15 +51,15 @@ export function PlayersTab({ players }: PlayersTabProps) {
   }, [players, filter]);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Top 3 Leader Highlight Cards */}
-      <section className="grid grid-cols-3 gap-2" aria-label="Tournament leaders">
+      <section className="grid grid-cols-3 gap-3" aria-label="Tournament leaders">
         {/* Top Run Scorer - Orange */}
-        <div className="rounded-xl bg-[#18181b] border border-zinc-800 p-2.5 flex flex-col justify-between min-w-0">
+        <div className="rounded-xl bg-[#18181b] border border-zinc-800 p-4 flex flex-col justify-between gap-2.5 min-w-0">
           <span className="inline-flex w-fit items-center rounded-md bg-orange-500/15 border border-orange-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-orange-400 whitespace-nowrap">
             Top Runs
           </span>
-          <div className="mt-2 min-w-0">
+          <div className="min-w-0 space-y-0.5">
             <p className="text-xs font-semibold text-zinc-100 truncate">
               {topScorer?.name ?? '—'}
             </p>
@@ -67,18 +67,18 @@ export function PlayersTab({ players }: PlayersTabProps) {
               {topScorer?.team ?? ''}
             </p>
           </div>
-          <p className="mt-1.5 font-mono text-sm font-bold tabular-nums text-orange-400">
+          <p className="font-mono text-sm font-bold tabular-nums text-orange-400">
             {topScorer ? `${topScorer.runs}` : '0'}
             <span className="ml-1 font-sans text-[10px] font-normal text-zinc-400">runs</span>
           </p>
         </div>
 
         {/* Top Wicket Taker - Purple */}
-        <div className="rounded-xl bg-[#18181b] border border-zinc-800 p-2.5 flex flex-col justify-between min-w-0">
+        <div className="rounded-xl bg-[#18181b] border border-zinc-800 p-4 flex flex-col justify-between gap-2.5 min-w-0">
           <span className="inline-flex w-fit items-center rounded-md bg-purple-500/15 border border-purple-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-purple-400 whitespace-nowrap">
             Top Wkts
           </span>
-          <div className="mt-2 min-w-0">
+          <div className="min-w-0 space-y-0.5">
             <p className="text-xs font-semibold text-zinc-100 truncate">
               {topWicketTaker?.name ?? '—'}
             </p>
@@ -86,18 +86,18 @@ export function PlayersTab({ players }: PlayersTabProps) {
               {topWicketTaker?.team ?? ''}
             </p>
           </div>
-          <p className="mt-1.5 font-mono text-sm font-bold tabular-nums text-purple-400">
+          <p className="font-mono text-sm font-bold tabular-nums text-purple-400">
             {topWicketTaker ? `${topWicketTaker.wickets}` : '0'}
             <span className="ml-1 font-sans text-[10px] font-normal text-zinc-400">wkts</span>
           </p>
         </div>
 
         {/* MVP */}
-        <div className="rounded-xl bg-[#18181b] border border-zinc-800 p-2.5 flex flex-col justify-between min-w-0">
+        <div className="rounded-xl bg-[#18181b] border border-zinc-800 p-4 flex flex-col justify-between gap-2.5 min-w-0">
           <span className="inline-flex w-fit items-center rounded-md bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-400 whitespace-nowrap">
             MVP
           </span>
-          <div className="mt-2 min-w-0">
+          <div className="min-w-0 space-y-0.5">
             <p className="text-xs font-semibold text-zinc-100 truncate">
               {mvpPlayer?.name ?? '—'}
             </p>
@@ -105,7 +105,7 @@ export function PlayersTab({ players }: PlayersTabProps) {
               {mvpPlayer?.team ?? ''}
             </p>
           </div>
-          <p className="mt-1.5 font-mono text-sm font-bold tabular-nums text-emerald-400">
+          <p className="font-mono text-sm font-bold tabular-nums text-emerald-400">
             {mvpPlayer ? `${calculateMVP(mvpPlayer)}` : '0'}
             <span className="ml-1 font-sans text-[10px] font-normal text-zinc-400">pts</span>
           </p>
@@ -114,7 +114,7 @@ export function PlayersTab({ players }: PlayersTabProps) {
 
       {/* Filter Pill Toggle */}
       <div
-        className="grid grid-cols-3 gap-1 rounded-xl bg-[#18181b] border border-zinc-800 p-1"
+        className="grid grid-cols-3 gap-1.5 rounded-xl bg-[#18181b] border border-zinc-800 p-1.5"
         role="tablist"
         aria-label="Filter player statistics"
       >
@@ -127,7 +127,7 @@ export function PlayersTab({ players }: PlayersTabProps) {
               role="tab"
               aria-selected={active}
               onClick={() => setFilter(option)}
-              className={`min-h-[40px] rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`min-h-[40px] rounded-lg px-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 active
                   ? 'bg-emerald-500 text-zinc-950'
                   : 'text-zinc-400 hover:text-zinc-200'
@@ -144,38 +144,38 @@ export function PlayersTab({ players }: PlayersTabProps) {
         <table className="w-full table-fixed border-collapse text-left">
           <thead>
             <tr className="border-b border-zinc-800 bg-zinc-900/80 text-[11px] font-medium text-zinc-400">
-              <th className="py-2.5 pl-3 pr-1">Player</th>
-              <th className="w-7 py-2.5 px-0.5 text-center">M</th>
-              <th className="w-10 py-2.5 px-0.5 text-right">Runs</th>
-              <th className="w-12 py-2.5 px-0.5 text-right">SR</th>
-              <th className="w-9 py-2.5 px-0.5 text-right">Wkts</th>
-              <th className="w-11 py-2.5 pl-0.5 pr-3 text-right">Econ</th>
+              <th className="py-3 pl-4 pr-1">Player</th>
+              <th className="w-6 py-3 px-0.5 text-center">M</th>
+              <th className="w-9 py-3 px-0.5 text-right">Runs</th>
+              <th className="w-11 py-3 px-0.5 text-right">SR</th>
+              <th className="w-8 py-3 px-0.5 text-right">Wkts</th>
+              <th className="w-12 py-3 pl-0.5 pr-4 text-right">Econ</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-800/80 text-xs">
             {filteredPlayers.map((player) => (
               <tr key={player.id} className="transition-colors hover:bg-zinc-800/40">
-                <td className="py-2.5 pl-3 pr-1">
+                <td className="py-3 pl-4 pr-1">
                   <p className="font-medium text-zinc-100 truncate leading-tight">
                     {player.name}
                   </p>
-                  <p className="mt-0.5 text-[10px] text-zinc-400 truncate leading-tight">
+                  <p className="mt-1 text-[10px] text-zinc-400 truncate leading-tight">
                     {player.team}
                   </p>
                 </td>
-                <td className="py-2.5 px-0.5 text-center font-mono text-[11px] tabular-nums text-zinc-400">
+                <td className="py-3 px-0.5 text-center font-mono text-[11px] tabular-nums text-zinc-400">
                   {player.matches}
                 </td>
-                <td className="py-2.5 px-0.5 text-right font-mono font-semibold tabular-nums text-zinc-100">
+                <td className="py-3 px-0.5 text-right font-mono font-semibold tabular-nums text-zinc-100">
                   {player.runs}
                 </td>
-                <td className="py-2.5 px-0.5 text-right font-mono text-[11px] tabular-nums text-zinc-300">
+                <td className="py-3 px-0.5 text-right font-mono text-[11px] tabular-nums text-zinc-300">
                   {player.ballsFaced > 0 ? player.strikeRate.toFixed(1) : '—'}
                 </td>
-                <td className="py-2.5 px-0.5 text-right font-mono font-semibold tabular-nums text-zinc-100">
+                <td className="py-3 px-0.5 text-right font-mono font-semibold tabular-nums text-zinc-100">
                   {player.wickets}
                 </td>
-                <td className="py-2.5 pl-0.5 pr-3 text-right font-mono text-[11px] tabular-nums text-zinc-300">
+                <td className="py-3 pl-0.5 pr-4 text-right font-mono text-[11px] tabular-nums text-zinc-300">
                   {player.oversBowled > 0 ? player.economy.toFixed(2) : '—'}
                 </td>
               </tr>

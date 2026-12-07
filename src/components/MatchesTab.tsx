@@ -19,11 +19,11 @@ export function MatchesTab({ fixtures }: MatchesTabProps) {
   const ordered = [...fixtures].sort((a, b) => a.matchNo - b.matchNo);
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-3">
       {ordered.map((match) => (
         <article
           key={match.id}
-          className="rounded-xl bg-[#18181b] border border-zinc-800 p-3.5"
+          className="rounded-xl bg-[#18181b] border border-zinc-800 p-4 space-y-3"
         >
           {/* Header Row */}
           <div className="flex items-center justify-between gap-2">
@@ -46,7 +46,7 @@ export function MatchesTab({ fixtures }: MatchesTabProps) {
           </div>
 
           {/* Teams Row */}
-          <div className="mt-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p
                 className={`text-sm font-semibold truncate ${
@@ -71,8 +71,8 @@ export function MatchesTab({ fixtures }: MatchesTabProps) {
           </div>
 
           {/* Score Summary */}
-          <div className="mt-2.5 border-t border-zinc-800/80 pt-2">
-            <p className="text-xs text-zinc-300 leading-snug">
+          <div className="border-t border-zinc-800/80 pt-3">
+            <p className="text-xs text-zinc-300 leading-relaxed">
               {match.scoreSummary}
             </p>
           </div>

@@ -200,9 +200,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full bg-[#09090b] text-zinc-100 overflow-x-hidden">
-      <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-[#09090b]">
+      <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-[#09090b] sm:border-x sm:border-zinc-800/70">
         {/* Compact Sticky Top Bar */}
-        <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur-md px-3.5 py-2.5">
+        <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur-md px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
@@ -213,7 +213,7 @@ export default function App() {
                   OPEN
                 </span>
               </div>
-              <p className="mt-0.5 truncate text-[11px] text-zinc-400">
+              <p className="mt-1 truncate text-[11px] text-zinc-400">
                 {TOURNAMENT_CONFIG.dates} · {TOURNAMENT_CONFIG.venueName}
               </p>
             </div>
@@ -230,7 +230,7 @@ export default function App() {
         </header>
 
         {/* Main Content Area (Only active tab rendered) */}
-        <main className="flex-1 px-3 py-3 pb-24">
+        <main className="flex-1 px-4 py-4 pb-24">
           {activeTab === 'info' && <InfoTab config={TOURNAMENT_CONFIG} />}
           {activeTab === 'table' && <TableTab teams={teams} />}
           {activeTab === 'players' && <PlayersTab players={players} />}
@@ -243,36 +243,38 @@ export default function App() {
           )}
         </main>
 
-        {/* Fixed 5-Tab Bottom Navigation Bar */}
-        <nav
-          aria-label="Primary navigation"
-          className="fixed bottom-0 left-0 right-0 z-40 border-t border-zinc-800 bg-[#09090b]/95 backdrop-blur-md pb-safe"
-        >
-          <div className="mx-auto grid w-full max-w-md grid-cols-5">
-            {NAV_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 transition-colors ${
-                    isActive
-                      ? 'text-emerald-400'
-                      : 'text-zinc-500 hover:text-zinc-300'
-                  }`}
-                >
-                  <Icon className="h-5 w-5 shrink-0" strokeWidth={isActive ? 2.25 : 1.75} />
-                  <span className="text-[10px] font-semibold leading-none whitespace-nowrap">
-                    {tab.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
+        {/* Fixed 5-Tab Bottom Navigation Bar constrained to max-w-md */}
+        <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-40">
+          <nav
+            aria-label="Primary navigation"
+            className="pointer-events-auto mx-auto w-full max-w-md border-t border-zinc-800 bg-[#09090b]/95 backdrop-blur-md pb-safe sm:border-x sm:border-zinc-800/70"
+          >
+            <div className="grid w-full grid-cols-5">
+              {NAV_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 transition-colors ${
+                      isActive
+                        ? 'text-emerald-400'
+                        : 'text-zinc-500 hover:text-zinc-300'
+                    }`}
+                  >
+                    <Icon className="h-5 w-5 shrink-0" strokeWidth={isActive ? 2.25 : 1.75} />
+                    <span className="text-[10px] font-semibold leading-none whitespace-nowrap">
+                      {tab.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+        </div>
 
         {/* Admin Slide-Up Modal */}
         <AdminModal
