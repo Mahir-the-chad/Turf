@@ -1,0 +1,8 @@
+{
+  "name": "Borivali Night Turf League",
+  "description": "Mobile tournament companion for Borivali Night Turf League with live points table, player stats, fixtures, team registration, and admin scoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
